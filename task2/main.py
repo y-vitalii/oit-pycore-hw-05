@@ -10,10 +10,8 @@ def generator_numbers(text: str):
     for word in numbers:
         try:
             yield float(word)
-        except:
-            pass
-
-    return generator_numbers  
+        except Exception as e:
+            print(f"Could not convert string '{word}' to float - {e}")
 
 def sum_profit(text: str, func: Callable):
     """Return the total sum of all numbers found in text."""
